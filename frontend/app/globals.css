@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0A0E14;
+  --bg-panel: #111827;
+  --bg-elevated: #1E293B;
+  --border: #1E293B;
+  --risk: #EF4444;
+  --safe: #22C55E;
+  --warn: #EAB308;
+  --forecast: #22D3EE;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', 'IBM Plex Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-panel);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Selection */
+::selection {
+  background: rgba(34, 211, 238, 0.2);
+  color: #ffffff;
+}
+
+/* Utility classes */
+@layer components {
+  .panel {
+    @apply bg-bg-panel border border-border rounded-lg p-4;
+  }
+
+  .panel-elevated {
+    @apply bg-bg-elevated border border-border rounded-lg p-4;
+  }
+
+  .tag-observed {
+    @apply text-xs font-mono px-2 py-0.5 rounded-full bg-safe/10 text-safe border border-safe/30;
+  }
+
+  .tag-forecast {
+    @apply text-xs font-mono px-2 py-0.5 rounded-full bg-forecast/10 text-forecast border border-forecast/30;
+  }
+
+  .tag-risk {
+    @apply text-xs font-mono px-2 py-0.5 rounded-full bg-risk/10 text-risk border border-risk/30;
+  }
+
+  .tag-warn {
+    @apply text-xs font-mono px-2 py-0.5 rounded-full bg-warn/10 text-warn border border-warn/30;
+  }
+
+  .mono {
+    @apply font-mono text-text-mono;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+  }
+
+  /* Grid background texture */
+  .grid-bg {
+    background-image: linear-gradient(rgba(30, 41, 59, 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 41, 59, 0.4) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Scan-lines overlay */
+  .scan-overlay {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(34, 211, 238, 0.015) 2px,
+      rgba(34, 211, 238, 0.015) 4px
+    );
+  }
+
+  /* Forecast dashed border */
+  .forecast-border {
+    border: 1.5px dashed rgba(34, 211, 238, 0.5);
+  }
+
+  /* Observed solid border */
+  .observed-border {
+    border: 1.5px solid rgba(34, 197, 94, 0.5);
+  }
+
+  /* Live pulse indicator */
+  .live-dot::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--safe);
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+}
